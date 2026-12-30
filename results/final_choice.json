@@ -1,0 +1,12 @@
+{
+ "method": "pca",
+ "d": 60,
+ "classifier": "logreg",
+ "seed": 0,
+ "cv_macro_f1": 0.918340013811115,
+ "cv_fold_sd": 0.05266572432607652,
+ "baseline_classifier": "logreg",
+ "baseline_cv_macro_f1": 0.9373926637716071,
+ "baseline_cv_fold_sd": 0.048611918435765435,
+ "rule": "smallest d with mean CV macro-F1 within 0.02 of the best 561-feature baseline; ties go to the simpler method"
+}

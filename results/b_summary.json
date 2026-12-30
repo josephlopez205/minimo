@@ -1,0 +1,9 @@
+{
+ "max_abs_diff_components": 3.3584246494910985e-14,
+ "max_abs_diff_variance_ratio": 1.1102230246251565e-16,
+ "error_over_m_minus_1": 3.848805936417549,
+ "sum_discarded_eigenvalues": 3.848805936417545,
+ "identity_abs_diff": 3.9968028886505635e-15,
+ "variance_ratio_pc1": 0.6255443998293544,
+ "variance_ratio_pc2": 0.04913022721944156
+}
