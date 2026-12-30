@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live demo | Minimo</title><meta name="description" content="Replay recorded motion from people the model never saw, or upload your own feature file.">
+<link rel="icon" href="/static/icon.svg"><link rel="stylesheet" href="/static/style.css"><script type="module" src="/static/demo.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="brand" href="/">minimo</a><a href="/demo" aria-current="page">Live demo</a><a href="/dashboard">Dashboard</a><a href="/business-case">Business case</a><a href="/model-card">Model card</a><a href="/docs">API</a></nav>
+<main id="main" class="wrap">
+<h1>Watch 561 values become 60</h1>
+<p class="lead">These are recordings of nine volunteers whose data the model never trained on. Your browser plays the phone: it compresses each window here and sends only 60 values to the server.</p>
+<section class="panel" aria-label="Replay">
+  <div class="bar">
+    <label>Volunteer<select id="who"></select></label>
+    <label>Speed<select id="speed"><option value="1">Real time</option><option value="4" selected>4 times faster</option><option value="10">10 times faster</option></select></label>
+    <button id="play">Play</button><button id="jump" class="quiet">Next mistake</button>
+    <span id="where" class="soft small"></span>
+  </div>
+  <canvas id="trace" height="120" role="img" aria-label="Recorded acceleration on three axes" style="margin-top:1rem"></canvas>
+  <p class="soft small">Recorded acceleration at the waist, three axes, about 2.5 seconds per window.</p>
+</section>
+<div class="grid stage">
+  <section class="panel"><h2>On the phone: 561 features</h2><canvas id="full" height="190" role="img" aria-label="Grid of 561 feature values"></canvas></section>
+  <section class="panel"><h2>Sent: 60 values</h2><canvas id="small" height="190" role="img" aria-label="Grid of 60 compressed values"></canvas></section>
+  <section class="panel"><h2>From the server</h2><div class="big" id="guess">Ready</div>
+    <div class="meter"><i id="meter"></i></div><div id="conf" class="soft">Press play to begin</div>
+    <p class="verdict" id="verdict"></p></section>
+</div>
+<p class="soft small">Blue cells are negative, orange cells are positive, and stronger color means a larger value.</p>
+<div class="grid two">
+  <section class="panel"><h2>Data sent so far</h2><p><span class="big" id="sent">0 B</span> <span class="soft">instead of <span id="would">0 B</span></span></p>
+    <p class="soft small">Counted at 4 bytes per value, without message overhead.</p></section>
+  <section class="panel"><h2>Result for each window</h2><p id="score" class="soft">Nothing played yet</p><div class="history" id="history" aria-hidden="true"></div></section>
+</div>
+<section id="upload" style="padding-top:3.5rem"><h2 class="title">Try your own file</h2>
+<p class="lead">Use a CSV with 561 columns in the data set's order and scale, one window per row, up to 1,000 rows. The file is read and compressed in this browser. Only the 60 values per window go to the server, and the server does not store them.</p>
+<div class="drop" id="drop"><p><label for="file" class="button">Choose a CSV file</label> <input id="file" type="file" accept=".csv,text/csv" style="position:absolute;opacity:0;width:1px"></p>
+<p class="soft">or drop it here. No file yet? <a href="/static/data/sample.csv" download>Download the sample</a> or <button id="sample" class="quiet" type="button">run the sample</button></p></div>
+<p id="message" role="status"></p>
+<div id="results" class="panel" hidden><div class="bar"><h2 id="count"></h2><button id="saveSmall">Download compressed file</button><button id="savePred" class="quiet">Download predictions</button></div>
+<div class="scroll"><table><thead><tr><th>Window</th><th>Activity</th><th class="num">Confidence</th></tr></thead><tbody id="rows"></tbody></table></div><p id="more" class="soft small"></p></div></section>
+</main></body></html>
