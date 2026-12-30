@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard | Minimo</title><meta name="description" content="Choose how many values to keep, given your budget and the accuracy you need.">
+<link rel="icon" href="/static/icon.svg"><link rel="stylesheet" href="/static/style.css"><script type="module" src="/static/dashboard.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main"><a class="brand" href="/">minimo</a><a href="/demo">Live demo</a><a href="/dashboard" aria-current="page">Dashboard</a><a href="/business-case">Business case</a><a href="/model-card">Model card</a><a href="/docs">API</a></nav>
+<main id="main" class="wrap">
+<h1>How many values should you keep?</h1>
+<p class="lead">Move the slider. Fewer values cost less to store and make more mistakes. The marked setting, 60, is the one our rule chose.</p>
+<section class="panel"><label for="d"><span class="big" id="dNow">60</span> <span class="soft">values per window</span></label>
+<input type="range" id="d" min="0" step="1"><div class="ticks" id="ticks" aria-hidden="true"></div></section>
+<div class="grid stats">
+  <div class="panel"><div class="soft">Macro-F1, cross-validated</div><div class="big" id="f1"></div><div class="soft small" id="sd"></div></div>
+  <div class="panel"><div class="soft">Change from all 561</div><div class="big" id="change"></div><div class="small" id="limit"></div></div>
+  <div class="panel"><div class="soft">Less data</div><div class="big" id="cut"></div><div class="small" id="cutOk"></div></div>
+  <div class="panel"><div class="soft">Per user, per month</div><div class="big" id="gb"></div><div class="soft small" id="gbFull"></div></div>
+</div>
+<section class="panel" style="margin-top:1rem"><h2>Accuracy against values kept</h2><p class="soft small">Logistic regression on PCA values. The band is one standard deviation over five folds of volunteers, which mostly shows that some people are harder than others.</p>
+<div id="curve"></div><details><summary>Show as a table</summary><div class="scroll" id="curveTable"></div></details></section>
+<section style="margin-top:3rem"><h2>What is it worth to you?</h2><p class="soft">Every number below is yours to change. The cost of a wrong prediction is our placeholder, and it decides the result.</p>
+<div class="panel"><div class="grid fields" style="margin-top:0">
+<label>Users<input type="number" id="users" min="0" step="100"></label><label>Hours worn per day<input type="number" id="hours_per_day" min="0" max="24" step="1"></label>
+<label>Months of data kept<input type="number" id="months_kept" min="0" step="1"></label><label>Transfer price, $ per GB<input type="number" id="transfer_price" min="0" step="0.01"></label>
+<label>Storage price, $ per GB-month<input type="number" id="storage_price" min="0" step="0.001"></label><label>Running cost, $ per month<input type="number" id="running_cost" min="0" step="1"></label>
+<label>Cost of one wrong window, $<input type="number" id="cost_per_wrong_window" min="0" step="0.00001"></label></div>
+<div class="grid two"><div><div class="soft">Net value per month</div><div class="big" id="net"></div><p class="soft" id="even"></p></div>
+<table><tbody><tr><td>Storage and transfer saved</td><td class="num" id="saving"></td></tr><tr><td>Running cost</td><td class="num" id="running"></td></tr><tr><td>Extra wrong predictions</td><td class="num" id="errors"></td></tr></tbody></table></div></div>
+<h3 style="margin-top:1.5rem">Against the alternatives</h3><div class="scroll"><table><thead><tr><th>What the phone sends</th><th class="num">Per user, per month</th><th class="num">Storage and transfer, per month</th><th>Trade-off</th></tr></thead><tbody id="alternatives"></tbody></table></div>
+<p class="soft small">Storage counts each month's data for as long as it is kept. Prices and dates are in the <a href="/business-case">business case</a>.</p></section>
+<section style="margin-top:3rem"><h2>The final model on people it had never seen</h2><p class="soft">These scores are for 60 values only. They are not on the slider, because nobody should tune on the test set.</p>
+<div class="grid two"><div class="panel"><h3>Each test volunteer</h3><div id="people"></div></div><div class="panel"><h3>Can the confidence be trusted?</h3><div id="calibration"></div><p class="soft small" id="calText"></p></div></div></section>
+<section style="margin-top:3rem"><h2>Go or no-go</h2><p class="soft">These targets come from our product plan. The research results were already known when they were applied, so treat them as a check and not as a blind test.</p>
+<div class="panel scroll"><table><thead><tr><th>Measure</th><th>Target</th><th>Result</th><th>Met</th></tr></thead><tbody id="targets"></tbody></table><p id="verdict"></p></div></section>
+</main></body></html>

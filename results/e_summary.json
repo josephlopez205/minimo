@@ -1,0 +1,9 @@
+{
+ "jl_min_dim": {
+  "0.1": 7630,
+  "0.2": 2054,
+  "0.3": 989,
+  "0.5": 427
+ },
+ "eps_0.1_error": "eps=0.100000 and n_samples=7352 lead to a target dimension of 7630 which is larger than the original space with n_features=561"
+}

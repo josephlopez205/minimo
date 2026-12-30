@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minimo | Motion, compressed</title><meta name="description" content="Minimo turns 561 motion features into 60 values that still tell walking from climbing stairs, on people the model has never seen.">
+<meta name="theme-color" content="#0b0d12"><link rel="icon" href="/static/icon.svg"><link rel="preload" href="/static/vendor/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/home.css"><script type="module" src="/static/home.js"></script></head>
+<body class="home"><a class="skip" href="#main">Skip to content</a>
+<canvas id="figure" aria-hidden="true"></canvas>
+<nav class="nav" aria-label="Main"><a class="brand" href="/" aria-current="page">minimo</a><a href="/demo">Live demo</a><a href="/dashboard">Dashboard</a><a href="/business-case">Business case</a><a href="/model-card">Model card</a><a href="/docs">API</a></nav>
+<main id="main">
+<section class="hero"><div class="copy"><h1>Motion, compressed.</h1>
+<p class="lead">A phone describes every moment of movement with 561 numbers. Minimo keeps 60, and still knows whether you are walking, climbing stairs or lying down.</p>
+<p class="actions"><a class="button" href="/demo">Try it live</a><a class="button quiet" href="#proof">See the evidence</a></p></div>
+<p class="cue" aria-hidden="true">Scroll to compress</p></section>
+
+<section class="squeeze" id="squeeze"><div class="pin"><div class="copy"><div class="count" aria-hidden="true"><span id="count">561</span><small>points of light</small></div>
+<h2>Most of the signal is an echo.</h2><p class="lead">Many of the 561 features rise and fall together. Principal component analysis finds the few directions that carry the movement and lets the rest go.</p></div></div></section>
+
+<section class="moves" id="moves"><div class="pin"><div class="copy"><h2>Sixty values. Six activities.</h2>
+<ol id="acts"><li class="on">Walking</li><li>Walking upstairs</li><li>Walking downstairs</li><li>Sitting</li><li>Standing</li><li>Laying</li></ol>
+<p class="soft">Each 2.56-second window gets a label and a confidence score.</p></div></div></section>
+
+<section class="solid" id="proof"><div class="inner"><h2 class="xl">Tested on nine people it had never met</h2>
+<div class="proof"><div class="lead-stat"><div class="huge">89%</div><p>less data in every window: 240 bytes instead of 2,244. <a href="/dashboard">See the trade-off</a></p></div>
+<div><div class="pair" role="img" aria-label="Macro-F1 of 0.940 with 60 values and 0.961 with all 561 features">
+<div><span>60 values</span><i style="--v:94.0%"></i><b>0.940</b></div><div class="ref"><span>561 features</span><i style="--v:96.1%"></i><b>0.961</b></div></div>
+<p class="soft">Macro-F1, where 1 is perfect. Our weakest test volunteer scored 0.823, and we show <a href="/model-card">every volunteer</a> because an average can hide people.</p></div></div></div></section>
+
+<section class="solid"><div class="inner"><h2 class="xl">Compress on the phone. Learn on the server.</h2>
+<div class="flow"><div><b>561 features</b><p>Computed on the phone from its motion sensors.</p></div><div><b>Encoder</b><p>One small matrix, 137 kB. It runs in a browser tab in this demo.</p></div><div class="hot"><b>60 values</b><p>All that is sent and stored.</p></div><div><b>Activity and confidence</b><p>Returned by the API, with the values kept for retraining.</p></div></div></div></section>
+
+<section class="solid"><div class="inner honest"><h2 class="xl">Where we stand</h2><div>
+<p class="lead">We set five targets and met three. By our own rule that is a <strong>no-go for launch today</strong>, and this is what stands between the demo and a product.</p>
+<p><strong>Accuracy.</strong> The loss was 0.0204 against a limit of 0.02, a miss of 0.0004. In cross-validation 100 values lost only 0.009 and still cut data by 82%, so we will test that setting on new people.</p>
+<p><strong>Value.</strong> With cautious placeholder costs, extra mistakes cost more than the storage saved. The answer turns on what a wrong prediction costs a real customer, and <a href="/dashboard">you can try your own numbers</a>.</p>
+<p><strong>Need.</strong> Minimo suits companies that keep motion data to train new models. If you only need the activity label, sending just the label is cheaper, and we will say so.</p></div></div></section>
+
+<section class="close" id="close"><h2>See it think.</h2><p class="lead">Replay real recordings and watch every prediction, including the wrong ones.</p>
+<p class="actions"><a class="button" href="/demo">Try it live</a><a class="button quiet" href="/business-case">See the business case</a></p></section>
+</main>
+<footer><p>The walking figure is an illustration, animated by hand. It is not a recording, and its points are not the model's features. The live demo uses real recordings.</p>
+<p>Results: 30 volunteers aged 19 to 48, phone at the waist, in a laboratory. Not for medical or safety use. Data: Reyes-Ortiz et al., <a href="https://doi.org/10.24432/C54S4K">Human Activity Recognition Using Smartphones</a>, CC BY 4.0.</p></footer></body></html>
